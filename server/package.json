@@ -1,0 +1,20 @@
+{
+  "name": "smart-traffic-simulator-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Backend REST API and SQLite persistence for Smart Traffic Signal Optimization Simulator (Session 2)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "init-db": "node src/db/init.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
