@@ -1,0 +1,28 @@
+{
+  "name": "smart-traffic-simulator",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Smart Traffic Signal Optimization Simulator \u2014 Phase 1 MVP",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "concurrently --kill-others --names backend,frontend \"npm:server:start\" \"npm:dev\"",
+    "server:start": "npm --prefix server start",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "test:all": "npm test && npm --prefix server test"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.2.5",
+    "vite": "^6.0.11"
+  }
+}

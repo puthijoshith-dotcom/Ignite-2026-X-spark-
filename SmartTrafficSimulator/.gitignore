@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+!**/.env.example
+/server/data/*.db*
+
+# SQLite data (including write-ahead log files)
+server/data/*.db
+server/data/*.db-shm
+server/data/*.db-wal
+
+# Local environment files
+.env
+.env.*
+!.env.example
+!**/.env.example

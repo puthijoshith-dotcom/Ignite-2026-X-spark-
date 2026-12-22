@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: smart-traffic-simulator
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm --prefix server ci && npm run build
+    startCommand: npm --prefix server start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /var/data/traffic_simulator.db
+      - key: CORS_ORIGIN
+        value: ""
+    disk:
+      name: traffic-simulator-data
+      mountPath: /var/data
+      sizeGB: 1
