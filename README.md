@@ -15,7 +15,7 @@ A complete, real-time, modular web-based traffic signal simulation and optimizat
 
 The repository root is configured to build the Vite frontend and deploy the existing Express API as a Vercel serverless function. The catch-all function in `api/[...path].js` forwards requests to the existing Express app, preserving its `/api/*` routes. The production frontend always calls the same-origin `/api` path; local development continues to use Vite's proxy to `http://localhost:3001`.
 
-Connect the repository root as the Vercel project root and deploy with the default settings. `vercel.json` installs both root and backend dependencies, builds the frontend, and includes the SQLite schema in the serverless function. After deployment, check `https://YOUR-DEPLOYMENT.vercel.app/api/health`.
+Set Vercel's Root Directory to the repository root or the nested `SmartTrafficSimulator` folder; both project copies include the Vercel configuration and serverless API entry point. The selected folder must contain `vercel.json`, `api/[...path].js`, and its root `package.json`. Deploy with the default settings. The configuration installs both frontend and backend dependencies, builds the frontend, and includes the SQLite schema in the serverless function. After deployment, check `https://YOUR-DEPLOYMENT.vercel.app/api/health`.
 
 ### SQLite persistence limitation
 

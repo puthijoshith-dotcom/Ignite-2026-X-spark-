@@ -1,4 +1,5 @@
 import { getDb } from '../db/database.js';
+import { config } from '../config.js';
 
 export function getHealth(_req, res, next) {
   try {
@@ -13,6 +14,13 @@ export function getHealth(_req, res, next) {
       status: 'ok',
       service: 'smart-traffic-simulator-api',
       database: 'connected',
+      databasePersistence: config.databasePersistence,
+      ...(config.databasePersistence === 'ephemeral'
+        ? {
+            databaseWarning:
+              'SQLite data is temporary and may be lost between function instances or deployments.',
+          }
+        : {}),
       timestamp: new Date().toISOString(),
       counts: {
         sessions: sessionCount,
