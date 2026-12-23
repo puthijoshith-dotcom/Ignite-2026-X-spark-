@@ -13,9 +13,9 @@ A complete, real-time, modular web-based traffic signal simulation and optimizat
 
 ## Vercel deployment
 
-The repository root is configured to build the Vite frontend and deploy the existing Express API as a Vercel serverless function. The catch-all function in `api/[...path].js` forwards requests to the existing Express app, preserving its `/api/*` routes. The production frontend always calls the same-origin `/api` path; local development continues to use Vite's proxy to `http://localhost:3001`.
+The repository root is configured to build the Vite frontend and deploy the existing Express API as a Vercel serverless function. Vercel rewrites `/api/*` requests to `api/index.js`, which forwards each request to the existing Express app while preserving its `/api/*` routes. The production frontend always calls the same-origin `/api` path; local development continues to use Vite's proxy to `http://localhost:3001`.
 
-Set Vercel's Root Directory to the repository root or the nested `SmartTrafficSimulator` folder; both project copies include the Vercel configuration and serverless API entry point. The selected folder must contain `vercel.json`, `api/[...path].js`, and its root `package.json`. Deploy with the default settings. The configuration installs both frontend and backend dependencies, builds the frontend, and includes the SQLite schema in the serverless function. After deployment, check `https://YOUR-DEPLOYMENT.vercel.app/api/health`.
+Set Vercel's Root Directory to the repository root or the nested `SmartTrafficSimulator` folder; both project copies include the Vercel configuration and serverless API entry point. The selected folder must contain `vercel.json`, `api/index.js`, and its root `package.json`. Deploy with the default settings. The configuration installs both frontend and backend dependencies, builds the frontend, includes the SQLite schema in the serverless function, and rewrites `/api/*` requests to the shared Express function. After deployment, check `https://YOUR-DEPLOYMENT.vercel.app/api/health`.
 
 ### SQLite persistence limitation
 

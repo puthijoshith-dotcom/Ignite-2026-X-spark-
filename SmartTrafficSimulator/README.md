@@ -29,7 +29,7 @@ npm --prefix server test
 
 ## Vercel deployment
 
-Both the repository root and this `SmartTrafficSimulator` folder contain Vercel configuration and a serverless API entry point. Keep Vercel's Root Directory set to the project copy you intend to deploy; the selected directory must contain `vercel.json`, `api/[...path].js`, and its root `package.json`. The configuration installs frontend and backend dependencies, builds Vite, and includes the SQLite schema in the serverless function. The production frontend calls the same-origin `/api` path; local development retains Vite's proxy to `http://localhost:3001`.
+Both the repository root and this `SmartTrafficSimulator` folder contain Vercel configuration and a serverless API entry point. Keep Vercel's Root Directory set to the project copy you intend to deploy; the selected directory must contain `vercel.json`, `api/index.js`, and its root `package.json`. The configuration installs frontend and backend dependencies, builds Vite, includes the SQLite schema in the serverless function, and rewrites `/api/*` to the shared Express function. The production frontend calls the same-origin `/api` path; local development retains Vite's proxy to `http://localhost:3001`.
 
 After deployment, check `https://YOUR-DEPLOYMENT.vercel.app/api/health`. Vercel uses an on-disk SQLite database under `/tmp` by default, not an in-memory database, but that storage is temporary and instance-local. The health response reports `databasePersistence: "ephemeral"`; saved data can disappear across cold starts, instances, or deployments. No database credentials are required for this temporary SQLite mode.
 
