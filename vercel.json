@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "installCommand": "npm ci && npm --prefix server ci",
+  "buildCommand": "npm run build",
+  "functions": {
+    "api/[...path].js": {
+      "includeFiles": "server/src/db/schema.sql"
+    }
+  }
+}

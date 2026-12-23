@@ -8,12 +8,16 @@ const SERVER_ROOT = path.resolve(__dirname, '..');
 
 dotenv.config({ path: path.join(SERVER_ROOT, '.env') });
 
-const rawDbPath = process.env.DATABASE_PATH || './data/traffic_simulator.db';
+const isVercel = Boolean(process.env.VERCEL);
+const rawDbPath =
+  process.env.DATABASE_PATH ||
+  (isVercel ? '/tmp/traffic_simulator.db' : './data/traffic_simulator.db');
 
 export const config = {
   port: Number(process.env.PORT) || 3001,
   nodeEnv: process.env.NODE_ENV || 'development',
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+  databasePersistence: isVercel ? 'ephemeral' : 'local',
   databasePath:
     rawDbPath === ':memory:'
       ? ':memory:'

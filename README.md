@@ -11,6 +11,18 @@ A complete, real-time, modular web-based traffic signal simulation and optimizat
 
 ---
 
+## Vercel deployment
+
+The repository root is configured to build the Vite frontend and deploy the existing Express API as a Vercel serverless function. The catch-all function in `api/[...path].js` forwards requests to the existing Express app, preserving its `/api/*` routes. The production frontend always calls the same-origin `/api` path; local development continues to use Vite's proxy to `http://localhost:3001`.
+
+Connect the repository root as the Vercel project root and deploy with the default settings. `vercel.json` installs both root and backend dependencies, builds the frontend, and includes the SQLite schema in the serverless function. After deployment, check `https://YOUR-DEPLOYMENT.vercel.app/api/health`.
+
+### SQLite persistence limitation
+
+Vercel serverless functions do not provide persistent local disks. In Vercel, the API uses an on-disk SQLite database at `/tmp/traffic_simulator.db` (or `DATABASE_PATH` if set), not an in-memory database. This allows the current SQLite-backed API to initialize, but records are temporary and can differ between function instances or disappear on cold starts/redeployments. The health response reports `databasePersistence: "ephemeral"` and includes a warning. Do not rely on saved configurations, simulation history, comparisons, environments, or ML records persisting on Vercel.
+
+For durable data, migrate the SQLite data layer to a managed PostgreSQL provider such as Neon's free tier and set `DATABASE_URL` to its pooled PostgreSQL connection string in Vercel's environment variables. The current backend does not read `DATABASE_URL`; this requires a PostgreSQL adapter/schema migration before setting it will have any effect. Review the provider's current free-tier quotas before use. Local development remains SQLite-backed and needs no database environment variable.
+
 ## Core Features
 
 ### 1. Live Traffic Simulation & Safety
